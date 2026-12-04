@@ -10,4 +10,4 @@ document.addEventListener('click',e=>{if(!dropdown.contains(e.target))setDropdow
 dropdown.addEventListener('focusout',e=>{if(!dropdown.contains(e.relatedTarget))setDropdown(false);});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 matchMedia('(max-width:860px)').addEventListener('change',()=>setMenu(false));
-document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('[role="status"]');status.textContent='This preview does not send or save information. A secure form provider must be connected before requests can be submitted.';status.focus()}));
+document.querySelectorAll('form:not([action])').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('[role="status"]');status.textContent='This preview does not send or save information. A secure form provider must be connected before requests can be submitted.';status.focus()}));
